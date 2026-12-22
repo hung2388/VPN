@@ -500,11 +500,46 @@ code.inline {
 
 .media-img.code-shot {
   background: #1e1e1e;
-  max-height: 27vh;
+  max-height: 25vh;
+}
+
+.media-img.term-shot {
+  background: #300a24;
+  max-height: 25vh;
+}
+
+.media-img.pdf-chart {
+  background: #ffffff;
+  padding: 5px 8px;
+  max-height: 21vh;
+}
+
+.media-img.ws-strip {
+  background: #ffffff;
+  max-height: 11vh;
 }
 
 .media-img.tall {
-  max-height: 26vh;
+  max-height: 24vh;
+}
+
+.space-table.compact th {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.space-table.compact td {
+  padding: 4px 10px;
+  font-size: clamp(13px, 1.08vw, 15px);
+}
+
+.space-bullets.compact {
+  gap: 5px;
+}
+
+.space-bullets.compact li {
+  font-size: clamp(13.5px, 1.15vw, 16px);
+  line-height: 1.38;
 }
 
 .media-img:hover {
