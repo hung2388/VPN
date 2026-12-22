@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Private Networks: WireGuard and IPsec</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 60fps 3D Cyber-Earth & Packet Journey Canvas -->
+    <canvas id="stage-canvas"></canvas>
+
+    <!-- Minimal Top Header Strip -->
+    <header class="top-bar">
+      <div class="top-left">
+        <span id="phase-badge" class="badge phase-badge">PART 1 · OVERVIEW</span>
+        <span id="proto-badge" class="badge proto-badge">
+          <span class="proto-dot"></span>
+          <span id="proto-label">GLOBAL INTERNET</span>
+        </span>
+      </div>
+      <div class="top-right">
+        <span id="scene-counter" class="scene-counter">01 / 29</span>
+      </div>
+    </header>
+
+    <!-- Floating Title directly in cosmic space -->
+    <section id="hero-title-wrap" class="hero-title-wrap mode-center">
+      <h1 id="scene-title" class="scene-title">Virtual Private Networks</h1>
+      <p id="scene-subtitle" class="scene-subtitle">WireGuard and IPsec — Network Architecture &amp; Experimental Analysis</p>
+    </section>
+
+    <!-- Interactive Demo Switcher (only on interactive EXP scenes) -->
+    <div id="submode-bar" class="submode-bar hidden"></div>
+
+    <!-- Box-Free Sequential Kinetic Text in Upper Space -->
+    <main id="content-deck" class="content-deck"></main>
+
+    <!-- Click-to-zoom Lightbox for Wireshark captures & charts -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true">
+      <img id="lightbox-img" src="" alt="Zoomed visual" />
+      <div id="lightbox-cap" class="lightbox-cap"></div>
+    </div>
+
+    <!-- Clean Minimal Presentation Control Dock (no hint text) -->
+    <footer class="control-dock">
+      <div class="dock-buttons">
+        <button id="btn-prev" class="dock-btn" aria-label="Previous slide">◀</button>
+        <button id="btn-play" class="dock-btn play-btn" aria-label="Auto-play">▶ Auto</button>
+        <button id="btn-next" class="dock-btn" aria-label="Next slide">▶</button>
+      </div>
+
+      <div id="timeline" class="timeline" aria-label="Scene timeline"></div>
+
+      <div class="dock-right">
+        <button id="btn-fs" class="dock-btn" aria-label="Fullscreen">⛶</button>
+      </div>
+      <div id="autoplay-bar" class="autoplay-bar"></div>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="graphics.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
