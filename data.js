@@ -294,7 +294,7 @@ window.VPN_SCENES = [
       </ul>
     `
   },
-  // 11 — WireGuard configuration
+  // 11 — WireGuard configuration (original VS Code screenshot from teammate's slide 11)
   {
     id: 11,
     phase: "PART 2 · CORE LAB",
@@ -303,33 +303,28 @@ window.VPN_SCENES = [
     accentRgb: "0, 194, 255",
     camera: "lab",
     titleMode: "top",
-    title: "WireGuard Configuration on gwA · 8 Lines",
-    subtitle: "Minimal declarative configuration with zero background daemons",
+    title: "WireGuard Configuration on gwA · 7–8 Lines",
+    subtitle: "Original VS Code configuration capture — click image to zoom",
     stageMode: "wg_trigger",
     lineColor: "#00C2FF",
     packetStyle: "wg",
     doomState: "none",
     durationMs: 11000,
     renderCard: () => `
-      <div class="space-cols-2">
-        <div class="space-code k-item k-d1"><span class="cm">[Interface]</span>
-<span class="ck">PrivateKey</span> = <span class="cv">&lt;private_key_gwA&gt;</span>
-<span class="ck">Address</span>    = 10.255.0.1/30
-<span class="ck">ListenPort</span> = 51820
-
-<span class="cm">[Peer]</span>
-<span class="ck">PublicKey</span>  = <span class="cv">&lt;public_key_gwB&gt;</span>
-<span class="ck">Endpoint</span>   = 198.51.100.1:51820
-<span class="ck">AllowedIPs</span> = 10.2.0.0/24, 10.255.0.2/32</div>
+      <div class="space-cols-2" style="align-items:center;">
+        <div class="media-strip k-item k-d1">
+          <div class="media-cap">gwA WireGuard Config</div>
+          <img class="media-img code-shot" src="assets/code_p11_1.png" data-cap="WireGuard configuration on gwA — minimal declarative peer config" alt="WireGuard Config Code" />
+        </div>
         <ul class="space-bullets">
-          <li class="k-item k-d2">Load into virtual interface: <code class="inline">ip link add wg0 type wireguard</code> + <code class="inline">wg setconf</code> or <code class="inline">wg-quick up</code>.</li>
+          <li class="k-item k-d2">Load into virtual interface: <code class="inline">ip link add wg0 type wireguard</code> + <code class="inline">wg setconf wg0 gwA.conf</code>.</li>
           <li class="k-item k-d3">Add route: <code class="inline">ip route add 10.2.0.0/24 dev wg0</code>.</li>
           <li class="k-item k-d4"><strong>No connect command:</strong> The first outbound packet automatically triggers the Noise handshake.</li>
         </ul>
       </div>
     `
   },
-  // 12 — IPsec configuration
+  // 12 — IPsec configuration (original 2 VS Code screenshots from teammate's slide 12)
   {
     id: 12,
     phase: "PART 2 · CORE LAB",
@@ -338,28 +333,25 @@ window.VPN_SCENES = [
     accentRgb: "255, 183, 3",
     camera: "lab",
     titleMode: "top",
-    title: "IPsec Configuration with strongSwan · 33 Lines",
-    subtitle: "Both gateways must agree on proposals, peer IDs, tunnel mode and traffic selectors",
+    title: "IPsec Configuration with strongSwan · 32–33 Lines",
+    subtitle: "Original swanctl.conf captures — both sides must match algorithms, IDs, mode and selectors",
     stageMode: "ipsec_steps",
     lineColor: "#FFB703",
     packetStyle: "ipsec",
     doomState: "none",
     durationMs: 11000,
     renderCard: () => `
-      <div class="space-cols-2">
-        <div class="space-code k-item k-d1">connections { site-to-site {
-  <span class="ck">version</span> = 2; <span class="ck">mobike</span> = yes
-  <span class="ck">local_addrs</span> = 203.0.113.1; <span class="ck">remote_addrs</span> = 198.51.100.1
-  <span class="ck">proposals</span> = <span class="cv">aes128gcm16-prfsha256-ecp256</span>
-  local { auth = psk; id = gwA.lab }; remote { auth = psk; id = gwB.lab }
-  children { lan-to-lan { mode = tunnel; start_action = trap
-    local_ts = 10.1.0.0/24; remote_ts = 10.2.0.0/24
-    <span class="ck">esp_proposals</span> = <span class="cv">aes128gcm16-ecp256</span> } } } }</div>
-        <ul class="space-bullets">
-          <li class="k-item k-d2">Must choose algorithms, IDs, mode and traffic selectors; <strong>both sides must match exactly</strong>.</li>
-          <li class="k-item k-d3"><strong>Extra control steps:</strong> Start <code class="inline">charon</code> daemon → <code class="inline">swanctl --load-all</code> → <code class="inline">swanctl --initiate</code>.</li>
-        </ul>
+      <div class="space-cols-2" style="gap:24px;">
+        <div class="media-strip k-item k-d1">
+          <img class="media-img code-shot" src="assets/code_p12_1.png" data-cap="strongSwan swanctl.conf — connections, proposals, local/remote IDs" alt="IPsec Config Left" />
+        </div>
+        <div class="media-strip k-item k-d2">
+          <img class="media-img code-shot" src="assets/code_p12_2.png" data-cap="strongSwan swanctl.conf — children tunnel selectors & PSK secrets" alt="IPsec Config Right" />
+        </div>
       </div>
+      <ul class="space-bullets" style="margin-top:10px;">
+        <li class="k-item k-d3">Must choose algorithms, IDs, mode and traffic selectors; <strong>both sides must match exactly</strong>. Extra steps: start <code class="inline">charon</code> → <code class="inline">swanctl --load-all</code> → <code class="inline">swanctl --initiate</code>.</li>
+      </ul>
     `
   },
   // 13 — Demo
